@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b1020;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+/* Layout em duas colunas: tabuleiro à esquerda e quadro lateral à direita */
+.layout-jogo {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 860px;
+}
+
+.area-principal {
+    flex: 1;
+    text-align: center;
+}
+
+.cabecalho {
+    margin-bottom: 20px;
+}
+
+.cabecalho h1 {
+    font-size: 34px;
+    color: #38bdf8;
+    margin-bottom: 6px;
+}
+
+.cabecalho p {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+/* Painel de pontuação */
+.painel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.informacao {
+    background: #151d32;
+    border: 1px solid #26334f;
+    border-radius: 10px;
+    padding: 12px 8px;
+}
+
+.rotulo {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.informacao strong {
+    font-size: 22px;
+    color: #38bdf8;
+}
+
+/* Grid 4x4 das cartas */
+.tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Carta fechada com '?' (inspirada na referência) */
+.carta {
+    height: 95px;
+    background: #19243d;
+    border: 2px solid #334563;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #94a3b8;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.2s;
+}
+
+.carta:hover {
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+}
+
+/* Carta aberta */
+.carta.revelada {
+    background: #12334b;
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+/* Par encontrado */
+.carta.encontrada {
+    background: #123c35;
+    border-color: #22c55e;
+    color: #ffffff;
+    cursor: default;
+}
+
+/* Quadro lateral no canto da tela */
+.quadro-lateral {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 78px; /* alinha o topo do quadro com o painel */
+}
+
+.caixa-regras,
+.caixa-controles {
+    background: #151d32;
+    border: 1px solid #26334f;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.caixa-regras h2 {
+    font-size: 18px;
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.caixa-regras ul {
+    list-style-position: inside;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+.caixa-controles {
+    text-align: center;
+}
+
+#mensagem {
+    font-size: 14px;
+    color: #e2e8f0;
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+button {
+    width: 100%;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.oculto {
+    display: none;
+}
+
+/* Responsividade: em telas menores o quadro lateral vai para baixo */
+@media (max-width: 760px) {
+    .layout-jogo {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .area-principal,
+    .quadro-lateral {
+        width: 100%;
+        max-width: 460px;
+    }
+
+    .quadro-lateral {
+        margin-top: 0;
+    }
+
+    .carta {
+        height: 80px;
+        font-size: 26px;
+    }
+}

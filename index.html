@@ -4,65 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jogo da Memória</title>
-    <!-- Puxando o css da pasta certa -->
     <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 
-    <div class="caixa-principal">
+    <div class="layout-jogo">
 
-        <!-- 1. TELA INICIAL (começa visível com a classe ativa) -->
-        <div id="inicio" class="tela ativa">
-            <h1>Jogo da Memória</h1>
-            <p>Encontre todos os pares de emojis para vencer!</p>
+        <!-- COLUNA PRINCIPAL: Cabeçalho, placar e tabuleiro -->
+        <main class="area-principal">
+            <header class="cabecalho">
+                <h1>Jogo da Memória</h1>
+                <p>Encontre todos os 8 pares para vencer!</p>
+            </header>
 
-            <div class="regras">
-                <h3>Regras:</h3>
-                <p>1. Clique em uma carta para virar.</p>
-                <p>2. Clique em outra carta para tentar achar o par.</p>
-                <p>3. Se forem iguais, elas ficam abertas.</p>
-                <p>4. Ache os 8 pares no menor tempo possível.</p>
+            <!-- Painel de pontuação e progresso -->
+            <section class="painel">
+                <div class="informacao">
+                    <span class="rotulo">Tentativas</span>
+                    <strong id="tentativas">0</strong>
+                </div>
+
+                <div class="informacao">
+                    <span class="rotulo">Pares</span>
+                    <strong id="pares">0/8</strong>
+                </div>
+
+                <div class="informacao">
+                    <span class="rotulo">Tempo</span>
+                    <strong id="tempo">00:00</strong>
+                </div>
+            </section>
+
+            <!-- O JS vai gerar as 16 cartas com '?' aqui dentro -->
+            <section class="tabuleiro" id="tabuleiro"></section>
+        </main>
+
+        <!-- QUADRO LATERAL: Regras e botões de controle -->
+        <aside class="quadro-lateral">
+            <div class="caixa-regras">
+                <h2>Como Jogar</h2>
+                <ul>
+                    <li>Clique em <strong>Iniciar jogo</strong> para liberar o tabuleiro.</li>
+                    <li>Clique em uma carta com <strong>?</strong> para revelar o símbolo.</li>
+                    <li>Escolha uma segunda carta para tentar formar o par.</li>
+                    <li>Se forem iguais, ficam marcadas em verde.</li>
+                    <li>Vença ao encontrar todos os <strong>8 pares</strong>.</li>
+                </ul>
             </div>
 
-            <button id="btn-comecar">Começar Jogo</button>
-        </div>
-
-        <!-- 2. TELA DO JOGO (fica escondida até clicar em começar) -->
-        <div id="jogo" class="tela">
-            <h2>Jogo da Memória</h2>
-
-            <!-- Os valores dentro dos strongs vão mudar pelo JS -->
-            <div class="info-jogo">
-                <span>Pares: <strong id="pares">0/8</strong></span>
-                <span>Jogadas: <strong id="jogadas">0</strong></span>
-                <span>Tempo: <strong id="tempo">0s</strong></span>
+            <div class="caixa-controles">
+                <p id="mensagem">Clique abaixo para começar a partida!</p>
+                <button id="btn-iniciar" type="button">Iniciar jogo</button>
+                <button id="btn-reiniciar" type="button" class="oculto">Reiniciar jogo</button>
             </div>
-
-            <!-- O JS vai criar as 16 cartas aqui dentro -->
-            <div id="tabuleiro" class="tabuleiro"></div>
-
-            <div class="botoes-jogo">
-                <button id="btn-reiniciar">Reiniciar</button>
-                <button id="btn-regras">Ver Regras</button>
-            </div>
-        </div>
-
-        <!-- 3. TELA FINAL (aparece quando achar os 8 pares) -->
-        <div id="fim" class="tela">
-            <h1>Parabéns! Você venceu!</h1>
-            <p>Você encontrou todos os pares.</p>
-
-            <div class="resultado">
-                <p>Total de jogadas: <strong id="total-jogadas">0</strong></p>
-                <p>Tempo final: <strong id="tempo-final">0s</strong></p>
-            </div>
-
-            <button id="btn-novamente">Jogar de Novo</button>
-        </div>
+        </aside>
 
     </div>
 
-    <!-- Script sempre no final pro HTML carregar primeiro -->
+    <!-- Script no final do body conforme orientado -->
     <script src="js/jogo.js"></script>
 </body>
 </html>
