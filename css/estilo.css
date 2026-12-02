@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -98,19 +99,26 @@ body {
     background-color: #d4d4d8;
 }
 
-/* Carta aberta */
+/* Carta aberta | etapa feita com auxilio da IA */
 .carta.revelada {
     background-color: #ffffff;
     border: 2px solid #222222;
     color: #111111;
 }
 
-/* Par encontrado */
+/* Par encontrado | etapa feita com auxilio da IA */
 .carta.encontrada {
     background-color: #d4d4d8;
     border: 2px solid #111111;
     color: #111111;
     cursor: default;
+}
+
+/* Imagens dentro das cartas "?" | etapa feita com auxilio da IA */
+.carta img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
 }
 
 /* Quadro lateral de regras e botões */
@@ -180,7 +188,7 @@ button:hover {
     display: none;
 }
 
-/* Ajuste para telas menores */
+/* Ajuste para telas menores | solicitei ajuda da IA */ 
 @media (max-width: 760px) {
     .layout-jogo {
         flex-direction: column;

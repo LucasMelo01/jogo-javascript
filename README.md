@@ -3,7 +3,7 @@
 Jogo da memória desenvolvido em JavaScript puro, HTML5 e CSS3 como trabalho prático da avaliação C3 da disciplina **Desenvolvimento de Aplicações Web I** (TADS - FAESA).
 
 ## Link do Jogo Publicado
-Acesse o jogo online pelo GitHub Pages: [Jogar agora](https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/)
+Acesse o jogo online pelo GitHub Pages: [Jogar agora](https://lucasmelo01.github.io/jogo-javascript/)
 
 ## Como Jogar
 1. Leia as instruções no quadro lateral à direita e clique em **Iniciar jogo**.
